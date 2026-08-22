@@ -70,14 +70,25 @@ def add_place():
     }), 201
 
 
-@app.route("/api/places/<int:place_id>", methods=["DELETE"])
+@app.route("/api/places/<int:place_id>", methods=["PUT"])
 @edit_required
-def delete_place(place_id):
+def update_place(place_id):
+    data = request.get_json()
+    name = data.get("name")
+    description = data.get("description", "")
+    category = data.get("category", "diger")
+
+    if not name:
+        return jsonify({"error": "name zorunludur"}), 400
+
     conn = get_connection()
-    conn.execute("DELETE FROM places WHERE id = ?", (place_id,))
+    conn.execute(
+        "UPDATE places SET name = ?, description = ?, category = ? WHERE id = ?",
+        (name, description, category, place_id)
+    )
     conn.commit()
     conn.close()
-    return jsonify({"deleted": place_id})
+    return jsonify({"id": place_id, "name": name, "description": description, "category": category})
 
 
 @app.route("/api/routes", methods=["GET"])
@@ -124,14 +135,25 @@ def add_route():
     }), 201
 
 
-@app.route("/api/routes/<int:route_id>", methods=["DELETE"])
+@app.route("/api/routes/<int:route_id>", methods=["PUT"])
 @edit_required
-def delete_route(route_id):
+def update_route(route_id):
+    data = request.get_json()
+    name = data.get("name")
+    description = data.get("description", "")
+    category = data.get("category", "yuruyus")
+
+    if not name:
+        return jsonify({"error": "name zorunludur"}), 400
+
     conn = get_connection()
-    conn.execute("DELETE FROM routes WHERE id = ?", (route_id,))
+    conn.execute(
+        "UPDATE routes SET name = ?, description = ?, category = ? WHERE id = ?",
+        (name, description, category, route_id)
+    )
     conn.commit()
     conn.close()
-    return jsonify({"deleted": route_id})
+    return jsonify({"id": route_id, "name": name, "description": description, "category": category})
 
 
 if __name__ == "__main__":

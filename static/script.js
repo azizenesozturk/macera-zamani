@@ -67,27 +67,32 @@ const CATEGORIES = [
     {
         key: 'kamp',
         label: 'Kamp Alanı',
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="4" r="2"/><path d="m14 5 3-3 3 3"/><path d="m14 10 3-3 3 3"/><path d="M17 14V2"/><path d="M17 14H7l-5 8h20Z"/><path d="M8 14v8"/><path d="m9 14 5 8"/></svg>'
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M5 19h4v-2h2v2h2v-2h2v2h4v-2h2v2h2v2H1v-2h2v-2h2v2Zm2-2H5v-3h2v3Zm6 0h-2v-2h2v2Zm6 0h-2v-3h2v3ZM9 14H7v-3h2v3Zm8 0h-2v-3h2v3Zm-6-3H9V8h2v3Zm4 0h-2V8h2v3Zm-2-3h-2V5h2v3Zm-2-3H9V3h2v2Zm4 0h-2V3h2v2Z"/></svg>'
     },
     {
         key: 'yuruyus',
-        label: 'Doğa Yürüyüşü',
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7C16.1046 7 17 6.10457 17 5C17 3.89543 16.1046 3 15 3C13.8954 3 13 3.89543 13 5C13 6.10457 13.8954 7 15 7Z"/><path d="M12.6133 8.26691L9.30505 12.4021L13.4403 16.5374L11.3727 21.0861"/><path d="M6.4104 9.5075L9.79728 6.19931L12.6132 8.26692L15.508 11.5752H19.2297"/><path d="M8.89152 15.7103L7.65095 16.5374H4.34277"/></svg>'
+        label: 'Yürüyüş',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 23H10V21H12V19H14V21H16V17H18V23ZM10 15H12V19H10V17H6V15H8V13H4V11H10V15ZM20 17H18V15H20V17ZM14 15H12V13H14V15ZM22 15H20V13H18V11H20V7H22V15ZM4 7H8V9H4V11H2V3H4V7ZM18 11H16V9H18V11ZM16 9H14V3H16V9ZM12 7H10V5H12V7ZM14 3H4V1H14V3Z"/></svg>'
+    },
+    {
+        key: 'yuzme',
+        label: 'Yüzme',
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M18 19h-6v-2h6v2ZM4 9h2v2H4v2h2v2H4v2H2V7h2v2Zm8 8h-2v-2h2v2Zm8 0h-2v-2h2v2Zm-10-2H8v-2h2v2Zm12 0h-2V9h2v6ZM8 13H6v-2h2v2Zm9-1h-2v-2h2v2Zm-7-1H8V9h2v2Zm2-2h-2V7h2v2Zm8 0h-2V7h2v2Zm-2-2h-6V5h6v2Z"/></svg>'
     },
     {
         key: 'piknik',
         label: 'Mangal / Piknik Yeri',
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3"/><path d="m18.5 6 2.19 4.5a6.48 6.48 0 0 1-2.29 7.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5"/><circle cx="12.5" cy="8.5" r="2.5"/></svg>'
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M13 16h2v4h2v2H7v-2h2v-4h2v-2h2v2Zm-6 4H5v-2h2v2Zm12 0h-2v-2h2v2ZM5 18H3v-8h2v8Zm16 0h-2v-6h2v6Zm-6-6h-2v-2h2v2Zm4 0h-2v-2h2v2ZM7 10H5V8h2v2Zm6 0h-2V6h2v4Zm4 0h-2V8h2v2ZM9 8H7V6h2v2Zm2-2H9V2h2v4Z"/></svg>'
     },
     {
         key: 'gitmek',
         label: 'Gitmeyi Düşündüğüm Yer',
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg>'
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M5 20h3v2H3v-6h2v4Zm16 2h-5v-2h3v-4h2v6Zm-11-2H8v-2h2v2Zm6 0h-2v-2h2v2Zm-2-2h-4v-2h4v2Zm-7-2H5v-3h2v3Zm12 0h-2v-3h2v3ZM5 13H3v-2h2v2Zm16 0h-2v-2h2v2ZM9 9H3v2H1V7h8v2Zm14 2h-2V9h-6V7h8v4ZM11 7H9V3h2v4Zm4 0h-2V3h2v4Zm-2-4h-2V1h2v2Z"/></svg>'
     },
     {
         key: 'diger',
         label: 'Diğer',
-        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>'
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M13 23h-2v-2h2v2Zm-2-2H9v-2h2v2Zm4 0h-2v-2h2v2Zm-6-2H7v-2h2v2Zm8 0h-2v-2h2v2ZM7 17H5v-3h2v3Zm12 0h-2v-3h2v3ZM5 14H3V6h2v8Zm9 0h-4v-2h4v2Zm7 0h-2V6h2v8Zm-11-2H8V8h2v4Zm6 0h-2V8h2v4Zm-2-4h-4V6h4v2ZM7 6H5V4h2v2Zm12 0h-2V4h2v2Zm-2-2H7V2h10v2Z"/></svg>'
     },
 ];
 
@@ -146,6 +151,8 @@ let routePointMarkers = [];
 let myLocationMarker = null;
 let allPlaces = [];
 let allRoutes = [];
+let editingPlaceId = null;
+let editingRouteId = null;
 const placeMarkersById = {};
 const routeLinesById = {};
 
@@ -224,6 +231,8 @@ function openPlaceModal() {
 function closePlaceModal() {
     placeModal.classList.add('hidden');
     pendingLatLng = null;
+    editingPlaceId = null;
+    document.querySelector('#place-modal h3').textContent = 'Yeni Yer Ekle';
 }
 
 document.getElementById('place-cancel').addEventListener('click', closePlaceModal);
@@ -233,25 +242,40 @@ document.getElementById('place-save').addEventListener('click', async () => {
     const description = placeDescInput.value.trim();
     const category = getCustomSelectValue('place-category-select');
 
-    if (!name || !pendingLatLng) return;
-    const unlocked = await ensureUnlocked();
-    if (!unlocked) return;
+    if (!name) return;
 
-    const response = await fetch('/api/places', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            name,
-            description,
-            category,
-            lat: pendingLatLng.lat,
-            lng: pendingLatLng.lng
-        })
-    });
+    if (editingPlaceId) {
+        // --- DÜZENLEME MODU ---
+        await fetch(`/api/places/${editingPlaceId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, description, category })
+        });
+        editingPlaceId = null;
+        closePlaceModal();
+        loadPlaces();
+    } else {
+        // --- EKLEME MODU ---
+        if (!pendingLatLng) return;
+        const unlocked = await ensureUnlocked();
+        if (!unlocked) return;
 
-    const saved = await response.json();
-    addPlaceMarkerToMap(saved);
-    closePlaceModal();
+        const response = await fetch('/api/places', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name,
+                description,
+                category,
+                lat: pendingLatLng.lat,
+                lng: pendingLatLng.lng
+            })
+        });
+
+        const saved = await response.json();
+        addPlaceMarkerToMap(saved);
+        closePlaceModal();
+    }
 });
 
 
@@ -269,16 +293,35 @@ function addPlaceMarkerToMap(place) {
         <small>${categoryLabel}</small><br>
         ${escapeHtml(place.description || '')}<br>
         <small>${place.lat.toFixed(5)}, ${place.lng.toFixed(5)}</small><br>
+        <button onclick="editPlace(${place.id})">Düzenle</button>
         <button onclick="deletePlace(${place.id})">Sil</button>
     `);
     placeMarkersById[place.id] = marker;
 }
 
-async function deletePlace(id) {
+async function editPlace(id) {
     const unlocked = await ensureUnlocked();
     if (!unlocked) return;
-    await fetch(`/api/places/${id}`, { method: 'DELETE' });
-    loadPlaces();
+
+    const place = allPlaces.find(p => p.id === id);
+    if (!place) return;
+
+    editingPlaceId = id;
+    placeNameInput.value = place.name;
+    placeDescInput.value = place.description || '';
+    document.getElementById('place-category-select').dataset.value = place.category;
+
+    // Açılır menünün görünümünü de güncelle
+    const trigger = document.querySelector('#place-category-select .custom-select-trigger');
+    const cat = getCategory(place.category);
+    trigger.innerHTML = `
+        <span class="custom-select-icon">${cat.icon}</span>
+        <span class="custom-select-label">${cat.label}</span>
+        <svg class="custom-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    `;
+
+    document.querySelector('#place-modal h3').textContent = 'Yeri Düzenle';
+    placeModal.classList.remove('hidden');
 }
 
 async function deleteRoute(id) {
