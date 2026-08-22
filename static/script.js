@@ -324,11 +324,11 @@ async function editPlace(id) {
     placeModal.classList.remove('hidden');
 }
 
-async function deleteRoute(id) {
+async function deletePlace(id) {
     const unlocked = await ensureUnlocked();
     if (!unlocked) return;
-    await fetch(`/api/routes/${id}`, { method: 'DELETE' });
-    loadRoutes();
+    await fetch(`/api/places/${id}`, { method: 'DELETE' });
+    loadPlaces();
 }
 
 // ---------- 7) ROTA ÇİZME ----------

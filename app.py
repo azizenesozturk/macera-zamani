@@ -155,7 +155,27 @@ def update_route(route_id):
     conn.close()
     return jsonify({"id": route_id, "name": name, "description": description, "category": category})
 
+@app.route("/api/places/<int:place_id>", methods=["DELETE"])
+@edit_required
+def delete_place(place_id):
+    conn = get_connection()
+    conn.execute("DELETE FROM places WHERE id = ?", (place_id,))
+    conn.commit()
+    conn.close()
+    return jsonify({"deleted": place_id})
+
+
+@app.route("/api/routes/<int:route_id>", methods=["DELETE"])
+@edit_required
+def delete_route(route_id):
+    conn = get_connection()
+    conn.execute("DELETE FROM routes WHERE id = ?", (route_id,))
+    conn.commit()
+    conn.close()
+    return jsonify({"deleted": route_id})
+
 
 if __name__ == "__main__":
     init_db()
     app.run(debug=False)
+
