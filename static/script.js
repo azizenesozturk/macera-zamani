@@ -331,6 +331,37 @@ async function deletePlace(id) {
     loadPlaces();
 }
 
+async function editRoute(id) {
+    const unlocked = await ensureUnlocked();
+    if (!unlocked) return;
+
+    const route = allRoutes.find(r => r.id === id);
+    if (!route) return;
+
+    editingRouteId = id;
+    routeNameInput.value = route.name;
+    routeDescInput.value = route.description || '';
+    document.getElementById('route-category-select').dataset.value = route.category;
+
+    const trigger = document.querySelector('#route-category-select .custom-select-trigger');
+    const cat = getCategory(route.category);
+    trigger.innerHTML = `
+        <span class="custom-select-icon">${cat.icon}</span>
+        <span class="custom-select-label">${cat.label}</span>
+        <svg class="custom-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    `;
+
+    document.querySelector('#route-modal h3').textContent = 'Rotayı Düzenle';
+    routeModal.classList.remove('hidden');
+}
+
+async function deleteRoute(id) {
+    const unlocked = await ensureUnlocked();
+    if (!unlocked) return;
+    await fetch(`/api/routes/${id}`, { method: 'DELETE' });
+    loadRoutes();
+}
+
 // ---------- 7) ROTA ÇİZME ----------
 
 function addRoutePoint(lat, lng) {
@@ -376,6 +407,8 @@ function openRouteModal() {
 
 function closeRouteModal() {
     routeModal.classList.add('hidden');
+    editingRouteId = null;
+    document.querySelector('#route-modal h3').textContent = 'Rotayı Kaydet';
 }
 
 document.getElementById('route-cancel').addEventListener('click', () => {
@@ -392,29 +425,49 @@ document.getElementById('route-save').addEventListener('click', async () => {
     const description = routeDescInput.value.trim();
     const category = getCustomSelectValue('route-category-select');
 
-    if (!name || routePoints.length < 2) return;
-    const unlocked = await ensureUnlocked();
-    if (!unlocked) return;
+    if (!name) return;
 
-    isSavingRoute = true;
-    try {
-        await fetch('/api/routes', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, description, category, points: routePoints })
-        });
-    } finally {
-        isSavingRoute = false;
+    if (editingRouteId) {
+        // --- DÜZENLEME MODU (sadece isim/açıklama/kategori) ---
+        isSavingRoute = true;
+        try {
+            await fetch(`/api/routes/${editingRouteId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, description, category })
+            });
+        } finally {
+            isSavingRoute = false;
+        }
+        editingRouteId = null;
+        closeRouteModal();
+        loadRoutes();
+    } else {
+        // --- EKLEME MODU (yeni rota çizme) ---
+        if (routePoints.length < 2) return;
+        const unlocked = await ensureUnlocked();
+        if (!unlocked) return;
+
+        isSavingRoute = true;
+        try {
+            await fetch('/api/routes', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, description, category, points: routePoints })
+            });
+        } finally {
+            isSavingRoute = false;
+        }
+
+        closeRouteModal();
+
+        routePoints = [];
+        routePointMarkers.forEach((m) => map.removeLayer(m));
+        routePointMarkers = [];
+        updateFinishButtonVisibility();
+
+        loadRoutes();
     }
-
-    closeRouteModal();
-
-    routePoints = [];
-    routePointMarkers.forEach((m) => map.removeLayer(m));
-    routePointMarkers = [];
-    updateFinishButtonVisibility();
-
-    loadRoutes();
 });
 
 
@@ -484,9 +537,9 @@ async function loadRoutes() {
             <small>${categoryLabel}</small><br>
             ${escapeHtml(route.description || '')}<br>
             <small>${distanceKm.toFixed(2)} km</small><br>
+            <button onclick="editRoute(${route.id})">Düzenle</button>
             <button onclick="deleteRoute(${route.id})">Sil</button>
         `;
-
         // Çizgi
         const line = L.polyline(route.points, { color: '#f97316', weight: 4 });
         line.bindPopup(popupHtml);
