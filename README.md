@@ -36,14 +36,57 @@ source venv/Scripts/activate      # Windows (Git Bash)
 pip install -r requirements.txt
 
 python database.py                # Veritabanını oluştur
+
+# Gerekli ortam değişkenleri (bkz. aşağıdaki "Ortam Değişkenleri")
+export EDIT_PASSWORD="kendi-sifren"                 # PowerShell: $env:EDIT_PASSWORD = "kendi-sifren"
+export SECRET_KEY="uzun-rastgele-bir-deger"         # PowerShell: $env:SECRET_KEY = "uzun-rastgele-bir-deger"
+
 python app.py                     # Sunucuyu başlat
 ```
 
 Sonra tarayıcıda `http://127.0.0.1:5000` adresini aç.
 
+## Ortam Değişkenleri
+
+Şifre ve gizli anahtar kodda tutulmaz; uygulama açılırken ortam değişkenlerinden okunur. İkisinden biri tanımlı değilse uygulama `RuntimeError` ile başlamaz.
+
+| Değişken | Açıklama |
+|---|---|
+| `EDIT_PASSWORD` | Ekleme/düzenleme/silme için girilen şifre |
+| `SECRET_KEY` | Flask oturum (session) çerezlerini imzalayan gizli anahtar |
+
+Güçlü bir `SECRET_KEY` üretmek için:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+### PythonAnywhere'de tanımlama
+
+1. PythonAnywhere'de **Web** sekmesine git, "Code" bölümündeki **WSGI configuration file** bağlantısına tıkla (ör. `/var/www/kullaniciadi_pythonanywhere_com_wsgi.py`).
+2. Dosyada `from app import app as application` satırından **önce** değişkenleri tanımla:
+
+```python
+import os
+import sys
+
+project_home = '/home/kullaniciadi/macera-zamani'
+if project_home not in sys.path:
+    sys.path.insert(0, project_home)
+
+os.environ['EDIT_PASSWORD'] = 'kendi-sifren'
+os.environ['SECRET_KEY'] = 'buraya-uretilen-uzun-rastgele-deger'
+
+from app import app as application
+```
+
+3. Dosyayı kaydet ve **Web** sekmesinde **Reload** butonuna bas.
+
+WSGI dosyası depoda değil, yalnızca PythonAnywhere hesabında durur; bu yüzden değerler GitHub'a gitmez. Bu dosyayı hiçbir zaman depoya ekleme.
+
 ## Notlar
 
-- Ekleme/silme işlemleri için şifre gerekir, bu şifre `app.py` içinde `EDIT_PASSWORD` değişkeninde tanımlıdır — kendi kurulumunda değiştirmen önerilir.
+- `/api/unlock` uç noktasında IP başına 15 dakikada en fazla 10 hatalı şifre denemesine izin verilir; sınır aşılırsa `429` döner. Sayaç bellekte tutulur, uygulama yeniden başlatılınca sıfırlanır.
 - `static/logo.png` dosyasını kendi logonla değiştirebilirsin.
 
 ## Bu Projede Öğrendiklerim

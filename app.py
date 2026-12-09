@@ -1,12 +1,46 @@
+import hmac
 import json
+import os
+import threading
+import time
 from functools import wraps
 from flask import Flask, render_template, request, jsonify, session
+from werkzeug.middleware.proxy_fix import ProxyFix
 from database import get_connection, init_db
 
-app = Flask(__name__)
-app.secret_key = "bu-anahtari-degistir-kimse-bilmesin-12345"
 
-EDIT_PASSWORD = "zalimbok"  # Ekleme/silme icin gereken sifre - istersen degistir
+def _required_env(name):
+    value = os.environ.get(name)
+    if not value:
+        raise RuntimeError(
+            f"{name} ortam degiskeni tanimli degil. Uygulamayi baslatmadan once "
+            f"{name} degerini ayarla (bkz. README > Ortam Degiskenleri)."
+        )
+    return value
+
+
+app = Flask(__name__)
+# PythonAnywhere gibi bir proxy arkasinda gercek istemci IP'sini almak icin
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
+app.secret_key = _required_env("SECRET_KEY")
+
+EDIT_PASSWORD = _required_env("EDIT_PASSWORD")
+
+# /api/unlock icin IP basina hatali deneme siniri (bellekte tutulur)
+MAX_FAILED_ATTEMPTS = 10
+ATTEMPT_WINDOW_SECONDS = 15 * 60
+_failed_attempts = {}  # ip -> [hatali deneme zaman damgalari]
+_attempts_lock = threading.Lock()
+
+
+def _recent_failures(ip, now):
+    cutoff = now - ATTEMPT_WINDOW_SECONDS
+    times = [t for t in _failed_attempts.get(ip, []) if t > cutoff]
+    if times:
+        _failed_attempts[ip] = times
+    else:
+        _failed_attempts.pop(ip, None)
+    return times
 
 
 def edit_required(f):
@@ -20,11 +54,25 @@ def edit_required(f):
 
 @app.route("/api/unlock", methods=["POST"])
 def unlock():
-    data = request.get_json()
+    ip = request.remote_addr or "unknown"
+    now = time.time()
+    with _attempts_lock:
+        if len(_recent_failures(ip, now)) >= MAX_FAILED_ATTEMPTS:
+            return jsonify({
+                "unlocked": False,
+                "error": "Cok fazla hatali deneme. 15 dakika sonra tekrar dene."
+            }), 429
+
+    data = request.get_json(silent=True) or {}
     entered = data.get("password", "")
-    if entered == EDIT_PASSWORD:
+    if not isinstance(entered, str):
+        entered = ""
+    if hmac.compare_digest(entered.encode("utf-8"), EDIT_PASSWORD.encode("utf-8")):
         session["can_edit"] = True
         return jsonify({"unlocked": True})
+
+    with _attempts_lock:
+        _failed_attempts.setdefault(ip, []).append(now)
     return jsonify({"unlocked": False, "error": "Sifre yanlis"}), 403
 
 
